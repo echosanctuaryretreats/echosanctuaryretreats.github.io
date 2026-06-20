@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Production Retreat - Granja Tzikin</title>
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom Styles */
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        
+        .hero-section {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.8) 0%, rgba(118, 75, 162, 0.8) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+            transform: translateY(0);
+        }
+        
+        .hero-content {
+            z-index: 2;
+            position: relative;
+        }
+        
+        /* Facilitadores Section */
+        .facilitators-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            padding: 100px 20px;
+            position: relative;
+        }
+        
+        .facilitator-card {
+            background: white;
+            border-radius: 15px;
+            padding: 50px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            margin: 60px auto;
+            max-width: 800px;
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.8s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .facilitator-card.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .facilitator-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        @media (min-width: 768px) {
+            .facilitator-content {
+                flex-direction: row;
+                text-align: left;
+                align-items: flex-start;
+            }
+        }
+        
+        .facilitator-avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid #667eea;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            margin-bottom: 30px;
+        }
+        
+        @media (min-width: 768px) {
+            .facilitator-avatar {
+                margin-right: 40px;
+                margin-bottom: 0;
+                flex-shrink: 0;
+            }
+        }
+        
+        .facilitator-text {
+            flex: 1;
+        }
+        
+        .facilitator-text h3 {
+            margin: 0 0 10px 0;
+            font-size: 32px;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .facilitator-tagline {
+            color: #667eea;
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        .facilitator-origin {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 25px;
+            font-size: 16px;
+        }
+        
+        .facilitator-bio {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #444;
+        }
+        
+        .facilitator-bio p {
+            margin-bottom: 20px;
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 4px solid #667eea;
+        }
+        
+        /* Day Sections */
+        .day-section {
+            min-height: 100vh;
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .day-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            z-index: -2;
+            transform: translateY(0);
+        }
+        
+        .day-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.7;
+        }
+        
+        .day-1 .day-overlay { background: linear-gradient(135deg, rgba(255, 154, 158, 0.7) 0%, rgba(250, 208, 196, 0.7) 100%); }
+        .day-2 .day-overlay { background: linear-gradient(135deg, rgba(161, 196, 253, 0.7) 0%, rgba(194, 233, 251, 0.7) 100%); }
+        .day-3 .day-overlay { background: linear-gradient(135deg, rgba(255, 236, 210, 0.7) 0%, rgba(252, 182, 159, 0.7) 100%); }
+        .day-4 .day-overlay { background: linear-gradient(135deg, rgba(132, 250, 176, 0.7) 0%, rgba(143, 211, 244, 0.7) 100%); }
+        .day-5 .day-overlay { background: linear-gradient(135deg, rgba(212, 252, 121, 0.7) 0%, rgba(150, 230, 161, 0.7) 100%); }
+        
+        .content-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.8s ease;
+            margin: 20px auto;
+            max-width: 900px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .content-card.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .day-number {
+            font-size: 120px;
+            font-weight: bold;
+            color: rgba(0, 0, 0, 0.1);
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            z-index: 0;
+            transition: transform 0.5s ease;
+        }
+        
+        /* Updated Schedule Table */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .schedule-table th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .schedule-table td {
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            vertical-align: top;
+            background: white;
+        }
+        
+        .schedule-table tr:nth-child(even) td {
+            background: #f8f9fa;
+        }
+        
+        .schedule-table .time-cell {
+            background: #f1f3f4;
+            font-weight: 600;
+            color: #333;
+            width: 100px;
+        }
+        
+        .schedule-table .activity-cell {
+            color: #444;
+        }
+        
+        .activity-cell strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .activity-cell ul {
+            margin: 8px 0;
+            padding-left: 20px;
+        }
+        
+        .activity-cell li {
+            margin-bottom: 4px;
+            line-height: 1.5;
+        }
+        
+        .mealtime {
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.1) 0%, rgba(255, 152, 0, 0.1) 100%);
+            color: #e65100;
+            font-weight: 600;
+        }
+        
+        .practice-time {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(56, 142, 60, 0.1) 100%);
+            color: #2e7d32;
+            font-weight: 600;
+        }
+        
+        .floating-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+            color: #667eea;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            color: white;
+            font-size: 24px;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-20px) translateX(-50%); }
+            60% { transform: translateY(-10px) translateX(-50%); }
+        }
+        
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .pricing-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin: 20px;
+            transition: transform 0.3s ease;
+            color: #333;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .nav-dots {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+        }
+        
+        .dot {
+            display: block;
+            width: 12px;
+            height: 12px;
+            margin: 15px 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .dot.active {
+            background: white;
+            transform: scale(1.5);
+        }
+        
+        @media (max-width: 768px) {
+            .facilitator-card {
+                padding: 30px;
+                margin: 40px 15px;
+            }
+            
+            .day-number {
+                font-size: 80px;
+                right: 20px;
+            }
+            
+            .content-card {
+                padding: 25px;
+                margin: 10px;
+            }
+            
+            .nav-dots {
+                display: none;
+            }
+            
+            .facilitator-avatar {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .schedule-table {
+                font-size: 14px;
+            }
+            
+            .schedule-table th,
+            .schedule-table td {
+                padding: 10px 8px;
+            }
+            
+            .schedule-table .time-cell {
+                width: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Dots -->
+    <div class="nav-dots">
+        <a href="#hero" class="dot active"></a>
+        <a href="#facilitators" class="dot"></a>
+        <a href="#day1" class="dot"></a>
+        <a href="#day2" class="dot"></a>
+        <a href="#day3" class="dot"></a>
+        <a href="#day4" class="dot"></a>
+        <a href="#day5" class="dot"></a>
+        <a href="#footer" class="dot"></a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="hero-bg" style="background-image: url('https://www.roadaffair.com/wp-content/uploads/2017/10/lake-atitlan-guatemala-shutterstock_189649244.jpg')"></div>
+        <div class="hero-content w3-container">
+            <h1 class="w3-xxxlarge w3-animate-opacity">MUSIC PRODUCTION RETREAT</h1>
+            <p class="w3-xlarge w3-animate-opacity">Granja Tzikin - Tzununa, Sololá, Guatemala</p>
+            <p class="w3-large w3-animate-opacity">5 Days (16th - 20th February) • Total Immersion • From Studio to Nature</p>
+            <div class="w3-margin-top">
+                <button class="cta-button w3-animate-opacity" onclick="window.open('https://www.helloasso.com/associations/kemkanta-productions/evenements/5-day-music-production-retreat-sound-nature-and-creation', '_blank')">
+                    <i class="fas fa-ticket-alt"></i> RESERVE YOUR SPOT
+                </button>
+            </div>
+            <div class="scroll-indicator">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Day 1 -->
+    <section id="day1" class="day-section day-1">
+        <div class="day-bg" style="background-image: url('https://loremflickr.com/1920/1080/music,studio')"></div>
+        <div class="day-overlay"></div>
+        <div class="w3-container">
+            <div class="content-card">
+                <div class="day-number">01</div>
+                <div class="floating-icon">
+                    <i class="fas fa-sliders-h"></i>
+                </div>
+                <h2 class="w3-xxlarge">DAY 1: THE FOUNDATION</h2>
+                <h3 class="w3-xlarge">Workflow & Setup</h3>
+                
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>TIME</th>
+                            <th>ACTIVITY</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="time-cell">08:00 - 08:30</td>
+                            <td class="mealtime">BREAKFAST</td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">09:00 - 11:00</td>
+                            <td class="activity-cell">
+                                <strong>Workflow in Ableton Live</strong>
+                                <ul>
+                                    <li>Audio vs. MIDI: Acoustic recording vs electronic production</li>
+                                    <li>Audio interface and microphone setup</li>
+                                    <li>Setting up projects and custom templates</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">11:00 - 12:00</td>
+                            <td class="activity-cell">
+                                <strong>Q&A Session</strong>
+                                <p>Addressing setup questions and workflow optimization</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">12:00 - 13:00</td>
+                            <td class="mealtime">LUNCH</td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">13:00 - 16:00</td>
+                            <td class="activity-cell">
+                                <strong>Harmony & Theory</strong>
+                                <ul>
+                                    <li>Harmony scales C/Am</li>
+                                    <li>Cycle of Fifths explained</li>
+                                    <li>Creating chord progressions</li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Day 2 -->
+    <section id="day2" class="day-section day-2">
+        <div class="day-bg" style="background-image: url('https://loremflickr.com/1920/1080/sound,design')"></div>
+        <div class="day-overlay"></div>
+        <div class="w3-container">
+            <div class="content-card">
+                <div class="day-number">02</div>
+                <div class="floating-icon">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+                <h2 class="w3-xxlarge">DAY 2: RECORDING & BEATS</h2>
+                <h3 class="w3-xlarge">Capture Your Sound</h3>
+                
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>TIME</th>
+                            <th>ACTIVITY</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="time-cell">08:00 - 08:30</td>
+                            <td class="mealtime">BREAKFAST</td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">09:00 - 12:00</td>
+                            <td class="activity-cell">
+                                <strong>Microphone Techniques & Recording</strong>
+                                <ul>
+                                    <li>Instrument recording (voice, instrument)</li>
+                                    <li>Phase Canceling</li>
+                                    <li>Field recording in nature</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">12:00 - 13:00</td>
+                            <td class="mealtime">LUNCH</td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">13:00 - 16:00</td>
+                            <td class="activity-cell">
+                                <strong>Rhythm & Texture Development</strong>
+                                <ul>
+                                    <li>Adding percussion elements</li>
+                                    <li>Creating pads and textures</li>
+                                    <li>Beat making techniques</li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Day 3 -->
+    <section id="day3" class="day-section day-3">
+        <div class="day-bg" style="background-image: url('https://loremflickr.com/1920/1080/mixer,audio')"></div>
+        <div class="day-overlay"></div>
+        <div class="w3-container">
+            <div class="content-card">
+                <div class="day-number">03</div>
+                <div class="floating-icon">
+                    <i class="fas fa-user-astronaut"></i>
+                </div>
+                <h2 class="w3-xxlarge">DAY 3: IDENTITY & ARRANGEMENT</h2>
+                <h3 class="w3-xlarge">Develop Your Unique Sound</h3>
+                
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>TIME</th>
+                            <th>ACTIVITY</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="time-cell">08:00 - 08:30</td>
+                            <td class="mealtime">BREAKFAST</td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">09:00 - 12:00</td>
+                            <td class="activity-cell">
+                                <strong>Song Development & Storytelling</strong>
+                                <ul>
+                                    <li>Creating song templates</li>
+                                    <li>Natural transitions between sections</li>
+                                    <li>Automations for dynamics</li>
+                                    <li>Musical idiosyncrasy development</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">12:00 - 13:00</td>
+                            <td class="mealtime">LUNCH</td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">13:00 - 15:00</td>
+                            <td class="activity-cell">
+                                <strong>Sonic Identity & Analysis</strong>
+                                <ul>
+                                    
+                                    <li>Analysis of acoustic and electronic references</li>
+                                    <li>Creating coherent sonic palettes</li>
+                                    <li>Natural audio treatment with EQ</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">15:00 - 16:00</td>
+                            <td class="practice-time">PRACTICE SESSION</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Day 4 -->
+    <section id="day4" class="day-section day-4">
+        <div class="day-bg" style="background-image: url('https://loremflickr.com/1920/1080/audio,equipment')"></div>
+        <div class="day-overlay"></div>
+        <div class="w3-container">
+            <div class="content-card">
+                <div class="day-number">04</div>
+                <div class="floating-icon">
+                    <i class="fas fa-tint"></i>
+                </div>
+                <h2 class="w3-xxlarge">DAY 4: EFFECTS & MIXING</h2>
+                <h3 class="w3-xlarge">Master Class with Mirko</h3>
+                
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>TIME</th>
+                            <th>ACTIVITY</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="time-cell">08:00 - 08:30</td>
+                            <td class="mealtime">BREAKFAST</td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">09:00 - 12:00</td>
+                            <td class="activity-cell">
+                                <strong>Effects & Depth Creation</strong>
+                                <ul>
+                                    <li>Reverb and Delay: natural vs creative spaces</li>
+                                    <li>Sends vs. Inserts for different instruments</li>
+                                    <li>Subtle modulation techniques</li>
+                                    <li>Sidechain compression for acoustic mixes</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">12:00 - 13:00</td>
+                            <td class="mealtime">LUNCH</td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">13:00 - 15:00</td>
+                            <td class="activity-cell">
+                                <strong>MASTER CLASS:  MIXING WITH MIRKO</strong>
+                                <p>Advanced mixing techniques and professional workflow</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">15:00 - 16:00</td>
+                            <td class="practice-time">PRACTICE SESSION</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Day 5 -->
+    <section id="day5" class="day-section day-5">
+        <div class="day-bg" style="background-image: url('https://loremflickr.com/1920/1080/mastering,audio')"></div>
+        <div class="day-overlay"></div>
+        <div class="w3-container">
+            <div class="content-card">
+                <div class="day-number">05</div>
+                <div class="floating-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h2 class="w3-xxlarge">DAY 5: FINAL TOUCH & LAUNCH</h2>
+                <h3 class="w3-xlarge">Prepare Your Music for the World</h3>
+                
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>TIME</th>
+                            <th>ACTIVITY</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="time-cell">08:00 - 08:30</td>
+                            <td class="mealtime">BREAKFAST</td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">09:00 - 11:00</td>
+                            <td class="activity-cell">
+                                <strong>MASTER CLASS: MASTERING</strong>
+                                <p>Professional mastering techniques for all musical styles</p>
+                            </td>
+                            <tr>
+                            <td class="time-cell">11:00 - 12:00</td>
+                            <td class="practice-time">PRACTICE SESSION</td>
+                        </tr>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">12:00 - 13:00</td>
+                            <td class="mealtime">LUNCH</td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">13:00 - 15:00</td>
+                            <td class="activity-cell">
+                                <strong>Release & Distribution</strong>
+                                <ul>
+                                    <li>Release strategies and promotion</li>
+                                    <li>Sample packs and resources</li>
+                                    <li>Copyright and royalties explained</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">15:00 - 16:00</td>
+                            <td class="activity-cell">
+                                <strong>Sharing Circle & Closing</strong>
+                                <p>Final sharing of projects, feedback</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer" class="footer">
+        <div class="w3-container">
+            <h2 class="w3-xxlarge">Ready to Transform Your Sound?</h2>
+            <p class="w3-large">Join us for this 5-day journey at the magical Granja Tzikin - (16th - 20th February 2026)</p>
+            
+            <!-- Contact Section with WhatsApp Buttons -->
+            <div class="w3-row w3-center w3-margin-bottom">
+                <div class="w3-half">
+                    <div class="w3-padding">
+                        <h4><i class="fab fa-whatsapp w3-text-green"></i> Contact via WhatsApp</h4>
+                        <div class="w3-margin-top">
+                            <button class="cta-button w3-green w3-margin" onclick="window.open('https://wa.me/33650193131', '_blank')">
+                                <i class="fab fa-whatsapp"></i> +33 6 50 19 31 31
+                            </button>
+                            <button class="cta-button w3-green w3-margin" onclick="window.open('https://wa.me/34717102778', '_blank')">
+                                <i class="fab fa-whatsapp"></i> +34 717 10 27 78
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="w3-half">
+                    <div class="w3-padding">
+                        <h4><i class="fas fa-info-circle"></i> Quick Info</h4>
+                        <p class="w3-medium">Limited spots available<br>All skill levels welcome</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="w3-row-padding w3-center w3-margin-top">
+                <div class="w3-half">
+                    <div class="pricing-card">
+                        <h3>RETREAT ONLY</h3>
+                        <h2 class="w3-xxxlarge">$400</h2>
+                        <p>5-day music production retreat</p>
+                        <p>All meals included</p>
+                        <p>Workshop materials</p>
+                        <button class="cta-button w3-margin-top" onclick="window.open('https://www.helloasso.com/associations/kemkanta-productions/evenements/5-day-music-production-retreat-sound-nature-and-creation', '_blank')">
+                            <i class="fas fa-ticket-alt"></i> BOOK NOW
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="w3-half">
+                    <div class="pricing-card">
+                        <h3>RETREAT + ACCOMMODATION</h3>
+                        <h2 class="w3-xxxlarge">$500</h2>
+                        <p>Everything in Retreat Only</p>
+                        <p>+ Comfortable accommodation</p>
+                        <button class="cta-button w3-margin-top" onclick="window.open('https://www.helloasso.com/associations/kemkanta-productions/evenements/5-day-music-production-retreat-sound-nature-and-creation', '_blank')">
+                            <i class="fas fa-ticket-alt"></i> BOOK NOW
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="w3-margin-top">
+                <p class="w3-medium">Food included (USD $400) • Optional accommodation (USD $500 with lodging)</p>
+                <p class="w3-small w3-opacity">© 16th - 20th February 2026 Music Production Retreat - Granja Tzikin. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Facilitadores Section -->
+    <section id="facilitators" class="facilitators-section">
+        <div class="w3-container w3-center">
+            <h2 class="w3-xxlarge">YOUR GUIDES FOR THIS JOURNEY</h2>
+            <p class="w3-large w3-opacity">Two master producers who bridge continents, cultures, and musical traditions</p>
+            
+            <!-- Sebuky Card -->
+            <div class="facilitator-card">
+                <div class="facilitator-content">
+                    <img src="w3images/cesme.jpg" alt="Sebuky" class="facilitator-avatar">
+                    <div class="facilitator-text">
+                        <h3>SEBUKY</h3>
+                        <div class="facilitator-tagline">Electronic Producer • World Music Alchemist</div>
+                        <div class="facilitator-origin">
+                            <i class="fas fa-globe-americas"></i> Born in Ecuador • Raised in Barcelona • Currently residing in Guatemala
+                        </div>
+                        <div class="facilitator-bio">
+                            <p>Sebuky's musical journey is a transcontinental odyssey that began at age eight in a conservatory in Quito, before taking root in Barcelona through self-taught exploration of the flute and traditional folk music. His path has woven through the Celtic traditions of Galicia, Asturias, and Ireland, the ancestral sounds of Andean music from Ecuador, Peru, and Bolivia, and the vibrant rhythms of Colombian Caribbean and Pacific folklore.</p>
+                            
+                            <div class="highlight">
+                                <p>With over nine years of dedicated production in Ableton Live, Sebuky has developed a unique sonic language that bridges organic instrumentation with electronic sound design. His personal project, launched in 2025, represents the culmination of this journey—a fusion where Latin American rhythms dance with contemporary electronic textures.</p>
+                            </div>
+                            
+                            <p>This fusion has carried his music across festival stages and renowned venues worldwide—from Ozora in Hungary and Monte Mapu in Chile, to Scorpios in Mykonos and stages across Europe and Latin America. Through four albums and numerous collaborations, Sebuky continues to explore the space where cultural heritage meets innovative production.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Liane Card -->
+            <div class="facilitator-card">
+                <div class="facilitator-content">
+                    <img src="ISIS_GARDEN-326.jpg" alt="Liane" class="facilitator-avatar">
+                    <div class="facilitator-text">
+                        <h3>LIANE</h3>
+                        <div class="facilitator-tagline">Producer • Multi-instrumentalist • Co-founder of Aluna Project</div>
+                        <div class="facilitator-origin">
+                            <i class="fas fa-globe-europe"></i> Born in Portugal • Based in Southern France • Angolan roots
+                        </div>
+                        <div class="facilitator-bio">
+                            <p>Liane is a music producer, multi-instrumentalist, and co-founder of Aluna Project, with over eight years of experience producing and shaping the project's sonic identity. Born in Portugal and based in the south of France, her artistic vision is deeply influenced by her Angolan roots, nature, and spiritual traditions from different cultures.</p>
+                            
+                            <div class="highlight">
+                                <p>As the main producer of Aluna Project, Liane crafts immersive soundscapes that blend folk, world music, and ambient textures with organic electronic elements. She is deeply dedicated to string instruments such as the charango, guitar, and cavaquinho, which play a central role in her compositions and arrangements, bringing warmth, rhythm, and ancestral resonance to the music.</p>
+                            </div>
+                            
+                            <p>Her production approach combines traditional instrumentation, layered vocals, and field recordings, resulting in a fluid and mystical sonic language. Each Aluna Project release is conceived as a ritual journey, often dedicated to a spiritual guide or natural force, reinforcing the project's symbolic and holistic dimension.</p>
+                            
+                            <p>With a strong focus on authenticity and sonic depth, Liane continues to expand Aluna Project's international presence, positioning the project at the crossroads of ancestral memory, contemporary production, and spiritual expression.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // JavaScript for scroll animations and effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Observer for content cards and facilitator cards
+            const contentCards = document.querySelectorAll('.content-card, .facilitator-card');
+            const dots = document.querySelectorAll('.dot');
+            
+            const observerOptions = {
+                threshold: 0.2,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            
+            contentCards.forEach(card => {
+                observer.observe(card);
+            });
+            
+            // Improved parallax effect for background images
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const parallaxElements = document.querySelectorAll('.day-bg, .hero-bg');
+                const dayNumbers = document.querySelectorAll('.day-number');
+                
+                parallaxElements.forEach(function(el) {
+                    const section = el.parentElement;
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+                    const speed = 0.5;
+                    
+                    // Calculate how much of this section is visible
+                    const viewportHeight = window.innerHeight;
+                    const scrollPosition = scrolled + viewportHeight;
+                    const sectionBottom = sectionTop + sectionHeight;
+                    
+                    // Only apply parallax when the section is in view
+                    if (scrollPosition > sectionTop && scrolled < sectionBottom) {
+                        const distance = scrolled - sectionTop;
+                        el.style.transform = `translateY(${distance * speed}px)`;
+                    }
+                });
+                
+                // Rotate day numbers based on scroll position
+                dayNumbers.forEach(number => {
+                    const elementPosition = number.getBoundingClientRect().top + scrolled;
+                    const distance = scrolled - elementPosition + window.innerHeight;
+                    
+                    if (distance > 0) {
+                        const rotation = distance * 0.05;
+                        number.style.transform = `rotate(${rotation}deg)`;
+                    }
+                });
+                
+                // Update navigation dots based on scroll position
+                let current = '';
+                const sections = document.querySelectorAll('section');
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (scrolled >= sectionTop - 200) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                dots.forEach(dot => {
+                    dot.classList.remove('active');
+                    if (dot.getAttribute('href') === `#${current}`) {
+                        dot.classList.add('active');
+                    }
+                });
+            });
+            
+            // Smooth scrolling for navigation dots
+            dots.forEach(dot => {
+                dot.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    window.scrollTo({
+                        top: targetSection.offsetTop,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
