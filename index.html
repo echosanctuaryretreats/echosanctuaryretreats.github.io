@@ -153,12 +153,14 @@
     aspect-ratio:4/5;
   }
   .hero-visual img{width:100%; height:100%; object-fit:cover;}
-  .hero-visual .ring{
-    position:absolute; border:1px solid var(--clay);
-    border-radius:50%; opacity:.55;
+  .hero-visual .glyph{
+    position:absolute; color:var(--clay); opacity:.85; z-index:2;
   }
-  .hero-visual .ring.r1{width:120px; height:120px; top:-30px; right:-30px;}
-  .hero-visual .ring.r2{width:70px; height:70px; top:-30px; right:60px; opacity:.3;}
+  .hero-visual .glyph svg{width:100%; height:100%; display:block;}
+  .hero-visual .glyph.sun{width:96px; height:96px; top:-32px; right:-28px;}
+  .hero-visual .glyph.eye{width:58px; height:58px; top:-30px; right:96px; opacity:.6;}
+  .hero-visual .glyph.moon{width:64px; height:64px; bottom:-24px; left:-26px; color:var(--ink);}
+  .hero-visual .glyph.burst{width:46px; height:46px; bottom:38px; left:-40px; color:var(--olive); opacity:.7;}
   .hero-visual .caption{
     position:absolute; left:-24px; bottom:28px; background:var(--white);
     padding:16px 20px; max-width:230px; border:1px solid var(--line);
@@ -420,8 +422,50 @@
     </div>
 
     <div class="hero-visual">
-      <div class="ring r1"></div>
-      <div class="ring r2"></div>
+      <div class="glyph sun" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="50" cy="50" r="16"/>
+          <path d="M50 6 L50 22"/>
+          <path d="M50 78 L50 94"/>
+          <path d="M6 50 L22 50"/>
+          <path d="M78 50 L94 50"/>
+          <path d="M18 18 L29 29"/>
+          <path d="M71 71 L82 82"/>
+          <path d="M82 18 L71 29"/>
+          <path d="M29 71 L18 82"/>
+          <path d="M50 10 L54 20 L50 18 L46 20 Z" fill="currentColor" stroke="none"/>
+          <path d="M50 90 L54 80 L50 82 L46 80 Z" fill="currentColor" stroke="none"/>
+          <path d="M10 50 L20 46 L18 50 L20 54 Z" fill="currentColor" stroke="none"/>
+          <path d="M90 50 L80 46 L82 50 L80 54 Z" fill="currentColor" stroke="none"/>
+        </svg>
+      </div>
+      <div class="glyph eye" aria-hidden="true">
+        <svg viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 30 C 22 4, 78 4, 96 30 C 78 56, 22 56, 4 30 Z"/>
+          <circle cx="50" cy="30" r="12"/>
+          <circle cx="50" cy="30" r="3.2" fill="currentColor" stroke="none"/>
+        </svg>
+      </div>
+      <div class="glyph moon" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M62 12 C 40 16, 24 36, 24 58 C 24 80, 40 96, 60 92 C 42 84, 32 66, 34 48 C 36 30, 48 16, 62 12 Z"/>
+          <circle cx="70" cy="30" r="1.8" fill="currentColor" stroke="none"/>
+          <circle cx="78" cy="42" r="1.4" fill="currentColor" stroke="none"/>
+        </svg>
+      </div>
+      <div class="glyph burst" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="currentColor" stroke="none">
+          <circle cx="50" cy="50" r="9"/>
+          <path d="M50 2 L56 26 L50 20 L44 26 Z"/>
+          <path d="M50 98 L56 74 L50 80 L44 74 Z"/>
+          <path d="M2 50 L26 44 L20 50 L26 56 Z"/>
+          <path d="M98 50 L74 44 L80 50 L74 56 Z"/>
+          <path d="M15 15 L34 27 L26 26 L27 34 Z"/>
+          <path d="M85 85 L66 73 L74 74 L73 66 Z"/>
+          <path d="M85 15 L66 27 L74 26 L73 34 Z"/>
+          <path d="M15 85 L34 73 L26 74 L27 66 Z"/>
+        </svg>
+      </div>
       <div class="frame">
         <img src="./w3images/lago_atitlan_desde_tzununa_electronamteca.jpg" alt="Lake Atitlán at dawn, seen from Tzununá">
       </div>
