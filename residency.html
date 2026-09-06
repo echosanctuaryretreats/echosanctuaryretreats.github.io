@@ -189,6 +189,11 @@
   .guide-body p:last-child{margin-bottom:0;}
   @media(max-width:980px){.guides{grid-template-columns:1fr;}}
 
+  /* ---------- Program price ---------- */
+  .program-price{background:var(--white); border:1px solid var(--clay); padding:34px 32px; max-width:420px; box-shadow:0 14px 34px -18px rgba(180,85,47,0.35);}
+  .program-price .amount{font-family:'Fraunces', serif; font-size:44px; color:var(--clay); line-height:1;}
+  .program-price .duration{font-family:'Space Mono', monospace; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); display:block; margin:8px 0 24px;}
+
   /* ---------- Manifesto / CTA band ---------- */
   .cta-band{background:var(--ink); color:var(--cream); padding:100px 0; text-align:center;}
   .cta-band .eyebrow{color:#C9BFA9; display:block; margin-bottom:18px;}
@@ -267,6 +272,7 @@
       <ul>
         <li><a href="#intro">About</a></li>
         <li><a href="#inside">Inside</a></li>
+        <li><a href="#program">Pricing</a></li>
         <li><a href="#mentor">Mentor</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
@@ -275,7 +281,7 @@
       <a href="index.html">Retreats</a>
       <a href="residency.html" class="active">Residency</a>
     </div>
-    <a href="https://wa.me/33650193131?text=Hi!%20I'd%20love%20to%20know%20more%20about%20the%20Digital%20Artist%20Residency." class="btn nav-cta" target="_blank" rel="noopener">Apply now</a>
+    <a href="https://buy.stripe.com/28E14odZwdhm2mnaGh5J602" class="btn nav-cta" target="_blank" rel="noopener">Reserve your spot</a>
     <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
   </div>
 </header>
@@ -284,6 +290,7 @@
   <button class="mobile-close" id="mobileClose" aria-label="Close menu">×</button>
   <a href="#intro">About</a>
   <a href="#inside">Inside</a>
+  <a href="#program">Pricing</a>
   <a href="#mentor">Mentor</a>
   <a href="#faq">FAQ</a>
   <a href="index.html" style="font-size:22px;">Music Retreats →</a>
@@ -296,9 +303,9 @@
     <div class="hero-copy">
       <span class="eyebrow">Digital Artist Residency</span>
       <h1>A place to return to,<br><em>week after week.</em></h1>
-      <p class="lede">An ongoing creative program for independent artists and music producers who want to develop their sound, their music and their artistic identity — with the support of experienced artists and a community of like-minded creatives.</p>
+      <p class="lede">Echo-Sanctuary is a 6-month artist development program for a selected group of independent artists — a dedicated space to deepen your creative practice, define your artistic identity, and bring your work to a higher level.</p>
       <div class="hero-ctas">
-        <a href="https://wa.me/33650193131?text=Hi!%20I'd%20love%20to%20know%20more%20about%20the%20Digital%20Artist%20Residency." class="btn" target="_blank" rel="noopener">Apply on WhatsApp</a>
+        <a href="https://buy.stripe.com/28E14odZwdhm2mnaGh5J602" class="btn" target="_blank" rel="noopener">Reserve your spot — $1,200</a>
         <a href="#inside" class="btn btn-outline">See what's inside</a>
       </div>
     </div>
@@ -389,6 +396,31 @@
   </div>
 </section>
 
+<!-- ================= PROGRAM & PRICING ================= -->
+<section class="section section-alt" id="program">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">The program</span>
+      <h2>Six months. <span class="italic">One creative environment.</span></h2>
+      <p>A dedicated space for artists who are ready to deepen their creative practice, define their artistic identity, and bring their work to a higher level.</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1.2fr 0.8fr; gap:56px; align-items:start;">
+      <div class="reveal">
+        <p style="color:var(--ink-soft); font-size:16px; margin-bottom:18px; max-width:620px;">Over six months, we work closely with each artist through their creative process — developing ideas, shaping new work, refining their sound and artistic language, and building a distinctive creative direction.</p>
+        <p style="color:var(--ink-soft); font-size:16px; margin-bottom:18px; max-width:620px;">Through personalized mentorship, ongoing feedback, creative sessions, and continuous support, artists are given the time, structure and space to experiment, evolve, and create with intention.</p>
+        <p style="font-family:'Fraunces', serif; font-style:italic; font-size:19px; color:var(--ink); max-width:560px;">More than a mentorship, Echo-Sanctuary is a long-term creative environment — a place to develop your work, your voice, and your identity as an artist.</p>
+      </div>
+      <div class="program-price reveal">
+        <span class="amount">$1,200</span>
+        <span class="duration">Full 6-month program</span>
+        <a href="https://buy.stripe.com/28E14odZwdhm2mnaGh5J602" class="btn" style="width:100%; justify-content:center; margin-bottom:12px;" target="_blank" rel="noopener">Reserve your spot</a>
+        <p style="font-size:13px; color:var(--ink-soft); text-align:center;">A selected group each cohort — message us on WhatsApp with any questions before you book.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= MENTORS ================= -->
 <section class="section" id="mentor">
   <div class="wrap">
@@ -430,7 +462,7 @@
     <span class="eyebrow">Come into the studio. Bring your ideas.</span>
     <h2 class="reveal">A place to create.<br><em>A community to evolve with.</em></h2>
     <p>You don't need another collection of tutorials. You need a space to create, people who understand your process, and experienced ears to help you see what you can't always hear yourself.</p>
-    <a href="https://wa.me/33650193131?text=Hi!%20I'd%20love%20to%20apply%20for%20the%20Digital%20Artist%20Residency." class="btn btn-outline" target="_blank" rel="noopener">Apply on WhatsApp</a>
+    <a href="https://buy.stripe.com/28E14odZwdhm2mnaGh5J602" class="btn btn-outline" target="_blank" rel="noopener">Reserve your spot — $1,200</a>
   </div>
 </section>
 
@@ -445,7 +477,7 @@
     <div class="faq-list">
       <div class="faq-item reveal">
         <div class="faq-q"><span>Is this a course or an ongoing program?</span><span class="plus">+</span></div>
-        <div class="faq-a"><p>Ongoing. There's no fixed end date — the residency is designed as a space you return to week after week, for as long as it's useful to your practice.</p></div>
+        <div class="faq-a"><p>It's a structured 6-month artist development program, run in small, selected cohorts — a sustained creative arc rather than a single workshop or an open-ended subscription.</p></div>
       </div>
       <div class="faq-item reveal">
         <div class="faq-q"><span>Do I need to already have music in progress?</span><span class="plus">+</span></div>
@@ -457,7 +489,7 @@
       </div>
       <div class="faq-item reveal">
         <div class="faq-q"><span>What does it cost, and how do I join?</span><span class="plus">+</span></div>
-        <div class="faq-a"><p>Message us on WhatsApp — we'll walk you through current pricing, format and openings, and help you figure out if it's the right fit.</p></div>
+        <div class="faq-a"><p>$1,200 for the full 6-month program. You can reserve your spot securely online, or message us on WhatsApp first if you have questions about fit or timing.</p></div>
       </div>
     </div>
   </div>
