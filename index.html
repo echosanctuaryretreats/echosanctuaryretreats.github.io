@@ -112,6 +112,19 @@
   @media(min-width:900px){.nav-cta{display:inline-flex;}}
   .menu-toggle{display:none; background:none; border:0; font-size:26px; cursor:pointer; color:var(--ink);}
 
+  /* ---------- Mode toggle (Retreats / Residency) ---------- */
+  .mode-toggle{display:none; align-items:center; gap:2px; border:1px solid var(--line); border-radius:999px; padding:3px; background:var(--white); margin-right:8px;}
+  .mode-toggle a{font-family:'Space Mono', monospace; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; padding:8px 15px; border-radius:999px; color:var(--ink-soft); transition:background .25s ease, color .25s ease;}
+  .mode-toggle a.active{background:var(--ink); color:var(--cream);}
+  @media(min-width:900px){.mode-toggle{display:flex;}}
+
+  /* ---------- Teaser band (cross-link between pages) ---------- */
+  .teaser-band{padding:38px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--cream-2);}
+  .teaser-inner{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px;}
+  .teaser-inner .eyebrow{margin:0;}
+  .teaser-link{font-family:'Fraunces', serif; font-style:italic; font-size:19px; color:var(--clay); border-bottom:1px solid var(--clay); padding-bottom:2px; white-space:nowrap;}
+  .teaser-link:hover{color:var(--clay-deep); border-color:var(--clay-deep);}
+
   /* ---------- Hero ---------- */
   .hero{
     min-height:100vh;
@@ -379,6 +392,10 @@
         <li><a href="#location">Location</a></li>
       </ul>
     </nav>
+    <div class="mode-toggle">
+      <a href="index.html" class="active">Retreats</a>
+      <a href="residency.html">Residency</a>
+    </div>
     <a href="https://wa.me/33650193131?text=Hi!%20I'd%20love%20to%20know%20more%20about%20Echo%20Sanctuary." class="btn nav-cta" target="_blank" rel="noopener">Reserve your spot</a>
     <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
   </div>
@@ -393,6 +410,7 @@
   <a href="#pricing">Pricing</a>
   <a href="#faq">FAQ</a>
   <a href="#location">Location</a>
+  <a href="residency.html" style="font-size:22px;">Residency Program →</a>
   <a href="https://wa.me/33650193131" style="color:var(--clay)">WhatsApp us</a>
 </div>
 
@@ -739,6 +757,13 @@
     <h2 reveal>Come make your sound<br><em>echoes.</em></h2>
     <p>Two dates, a handful of spots each. Write to us on WhatsApp and we'll help you find the right one.</p>
     <a href="https://wa.me/33650193131?text=Hi!%20I'd%20love%20to%20join%20Echo%20Sanctuary." class="btn btn-outline" target="_blank" rel="noopener">Message us on WhatsApp</a>
+  </div>
+</section>
+
+<section class="teaser-band">
+  <div class="wrap teaser-inner">
+    <span class="eyebrow">Looking for something ongoing?</span>
+    <a href="residency.html" class="teaser-link">Meet the Digital Artist Residency →</a>
   </div>
 </section>
 
